@@ -1,1 +1,1 @@
-1.8.9 Ornithe support
+Scroll speed, keyboard scroll speed and smoothness are now sliders
