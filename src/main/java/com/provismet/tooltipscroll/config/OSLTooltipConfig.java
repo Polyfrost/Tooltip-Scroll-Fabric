@@ -7,7 +7,6 @@ import net.ornithemc.osl.config.api.config.option.BooleanOption;
 import net.ornithemc.osl.config.api.config.option.DoubleOption;
 import net.ornithemc.osl.config.api.config.option.IntegerOption;
 import net.ornithemc.osl.config.api.config.option.Option;
-import net.ornithemc.osl.config.api.config.option.validator.IntegerValidators;
 import net.ornithemc.osl.config.api.serdes.FileSerializerType;
 import net.ornithemc.osl.config.api.serdes.SerializerTypes;
 import net.ornithemc.osl.config.api.serdes.config.ConfigSerializers;
@@ -37,9 +36,9 @@ public class OSLTooltipConfig extends BaseConfig {
     public final BooleanOption invertYScroll = option("invertYScroll", new BooleanOption("entry.tooltipscroll.invertyscroll", "entrytooltip.tooltipscroll.invertyscroll", false));
     public final BooleanOption matrixCompatibilityMode = option("matrixCompatibilityMode", new BooleanOption("entry.tooltipscroll.matrix_compatibility", "entrytooltip.tooltipscroll.matrix_compatibility", false));
 
-    public final IntegerOption scrollSpeed = option("scrollSpeed", new IntegerOption("entry.tooltipscroll.scrollspeed", "entrytooltip.tooltipscroll.scrollspeed", 10, IntegerValidators.min(1)));
-    public final IntegerOption keyboardScrollSpeed = option("keyboardScrollSpeed", new IntegerOption("entry.tooltipscroll.scrollspeedkeys", "entrytooltip.tooltipscroll.scrollspeedkeys", 5, IntegerValidators.min(1)));
-    public final DoubleOption scrollSmoothness = option("scrollSmoothness", new DoubleOption("entry.tooltipscroll.smoothness", "entrytooltip.tooltipscroll.smoothness", 0.25, value -> value >= 0.05 && value <= 1.0));
+    public final IntegerOption scrollSpeed = option("scrollSpeed", new IntegerOption("entry.tooltipscroll.scrollspeed", "entrytooltip.tooltipscroll.scrollspeed", 10, new RangeValidator<>(1, 50, 1)));
+    public final IntegerOption keyboardScrollSpeed = option("keyboardScrollSpeed", new IntegerOption("entry.tooltipscroll.scrollspeedkeys", "entrytooltip.tooltipscroll.scrollspeedkeys", 5, new RangeValidator<>(1, 25, 1)));
+    public final DoubleOption scrollSmoothness = option("scrollSmoothness", new DoubleOption("entry.tooltipscroll.smoothness", "entrytooltip.tooltipscroll.smoothness", 0.25, new RangeValidator<>(0.05, 1.0, 0.05)));
 
     private OSLTooltipConfig() {}
 
