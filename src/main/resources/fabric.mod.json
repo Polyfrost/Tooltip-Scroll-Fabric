@@ -31,6 +31,7 @@
     "fabricloader": ">=${loader_version}",
     "minecraft": "${minecraft_version_range}",
     "java": ">=${java_version}",
+    "fabric-language-kotlin": "*",
     "osl-config": ">=0.6.0",
     "osl-entrypoints": ">=0.6.0",
     "osl-keybinds": ">=0.3.0"
