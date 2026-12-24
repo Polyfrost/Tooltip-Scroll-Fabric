@@ -6,8 +6,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
 import com.provismet.tooltipscroll.Options;
 import com.provismet.tooltipscroll.ScrollTracker;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.render.platform.GlStateManager;
+import net.minecraft.client.gui.screens.Screen;
+import com.mojang.blaze3d.platform.GlStateManager;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -18,7 +18,7 @@ import java.util.List;
 @Mixin(value = Screen.class)
 public abstract class ScreenMixin {
 
-    @WrapOperation(method = "handleInputs", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/Screen;handleMouse()V"))
+    @WrapOperation(method = "handleInputs", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;handleMouse()V"))
     private void tooltipscroll$scrollTooltip(Screen screen, Operation<Void> original) {
         ScrollTracker.handleScreenMouse(() -> original.call(screen));
     }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "tooltipscroll",
-  "version": "${version}",
+  "version": "${mod_version}",
 
   "name": "Tooltip Scroll",
   "description": "Allows the tooltip GUI to be moved with the scrollwheel or configurable keys.",
@@ -28,8 +28,11 @@
   ],
 
   "depends": {
-    "fabricloader": ">=0.15.0",
-    "minecraft": "1.8.9",
-    "java": ">=8"
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "${minecraft_version_range}",
+    "java": ">=${java_version}",
+    "osl-config": ">=0.6.0",
+    "osl-entrypoints": ">=0.6.0",
+    "osl-keybinds": ">=0.3.0"
   }
 }

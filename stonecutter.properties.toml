@@ -1,0 +1,9 @@
+mod.id = "tooltipscroll"
+mod.name = "Tooltip Scroll"
+mod.version = "1.1.1"
+mod.group = "com.provismet"
+
+deps.osl = "0.20.3"
+
+publish.modrinth = "krmfSula"
+publish.github = "Polyfrost/Tooltip-Scroll-Fabric"
