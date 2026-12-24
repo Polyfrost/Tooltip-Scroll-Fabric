@@ -12,10 +12,10 @@ import com.provismet.tooltipscroll.ScrollTracker;
 @Mixin(Minecraft.class)
 public abstract class MinecraftMixin {
     // Reset the tracker whenever a GUI window closes.
-	@Inject (method = "setScreen", at = @At("HEAD"))
-	private void tooltipscroll$resetOnScreenClose(Screen screen, CallbackInfo info) {
-		if (Minecraft.getInstance().gui != null && screen == null) {
-			ScrollTracker.reset();
-		}
-	}
+    @Inject(method = "setScreen", at = @At("HEAD"))
+    private void tooltipscroll$resetOnScreenClose(Screen screen, CallbackInfo info) {
+        if (Minecraft.getInstance().gui != null && screen == null) {
+            ScrollTracker.reset();
+        }
+    }
 }
