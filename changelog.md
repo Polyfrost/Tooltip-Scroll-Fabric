@@ -1,1 +1,0 @@
-Scroll speed, keyboard scroll speed and smoothness are now sliders
