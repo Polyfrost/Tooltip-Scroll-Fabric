@@ -1,0 +1,27 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.1.1] - 2026-12-19
+
+### Changed
+
+- Scroll speed, keyboard scroll speed, and smoothness are now sliders
+
+## [1.1.0] - 2026-10-22
+
+### Fixed
+
+- Fixed OneConfig support
+- Fixed tooltips scrolling while the screen uses the mouse wheel itself, such as in chat, lists, and the creative inventory
+
+## [1.0.0] - 2026-09-04
+
+### Added
+
+- Added support for Ornithe 1.8.9
