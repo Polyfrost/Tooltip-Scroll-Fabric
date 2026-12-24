@@ -68,13 +68,15 @@ object ScrollTracker {
     @JvmStatic
     fun getXOffset(): Int {
         val convenientInjectionPoint = MutableDouble(currentXOffset) // Other mods can inject here and manipulate this object for compatibility.
-        return floor(convenientInjectionPoint.toDouble()).toInt()
+        val offset: Number = convenientInjectionPoint // MutableDouble's own toDouble() boxes
+        return floor(offset.toDouble()).toInt()
     }
 
     @JvmStatic
     fun getYOffset(): Int {
         val convenientInjectionPoint = MutableDouble(currentYOffset) // Other mods can inject here and manipulate this object for compatibility.
-        return floor(convenientInjectionPoint.toDouble()).toInt()
+        val offset: Number = convenientInjectionPoint // MutableDouble's own toDouble() boxes
+        return floor(offset.toDouble()).toInt()
     }
 
     @JvmStatic
