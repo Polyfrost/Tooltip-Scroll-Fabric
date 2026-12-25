@@ -33,7 +33,13 @@ class FlatJsonConfigSerializer : ConfigSerializer<JsonFile> {
                 if (option == null) {
                     it.skipValue()
                 } else {
-                    serializerFor(option).deserialize(option, settings, it)
+                    val serializer = serializerFor(option)
+                    try {
+                        serializer.deserialize(option, settings, it)
+                    } catch (_: RuntimeException) {
+                        // the reader throws on a value of the wrong type without consuming it
+                        it.skipValue()
+                    }
                 }
             }
         }
