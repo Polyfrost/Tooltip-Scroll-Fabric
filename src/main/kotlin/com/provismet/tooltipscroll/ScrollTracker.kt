@@ -1,5 +1,6 @@
 package com.provismet.tooltipscroll
 
+import net.minecraft.client.Options as MinecraftOptions
 import org.apache.commons.lang3.mutable.MutableDouble
 import org.lwjgl.input.Keyboard
 import org.lwjgl.input.Mouse
@@ -30,10 +31,6 @@ object ScrollTracker {
         currentXOffset += (trueXOffset - currentXOffset) * Options.smoothness()
         currentYOffset += (trueYOffset - currentYOffset) * Options.smoothness()
 
-        val up = TooltipScrollKeybinds.moveUp.keyCode
-        val down = TooltipScrollKeybinds.moveDown.keyCode
-        val reset = TooltipScrollKeybinds.reset.keyCode
-
         if (Options.useWASD()) {
             if (Keyboard.isKeyDown(Keyboard.KEY_W)) {
                 scrollUp(Options.keyboardScrollSpeed())
@@ -48,19 +45,19 @@ object ScrollTracker {
             }
         }
 
-        if (Keyboard.isKeyDown(up)) {
+        if (MinecraftOptions.isPressed(TooltipScrollKeybinds.moveUp)) {
             if (isHorizontal()) {
                 scrollLeft(Options.keyboardScrollSpeed())
             } else {
                 scrollUp(Options.keyboardScrollSpeed())
             }
-        } else if (Keyboard.isKeyDown(down)) {
+        } else if (MinecraftOptions.isPressed(TooltipScrollKeybinds.moveDown)) {
             if (isHorizontal()) {
                 scrollRight(Options.keyboardScrollSpeed())
             } else {
                 scrollDown(Options.keyboardScrollSpeed())
             }
-        } else if (Keyboard.isKeyDown(reset)) {
+        } else if (MinecraftOptions.isPressed(TooltipScrollKeybinds.reset)) {
             reset()
         }
     }
@@ -122,7 +119,7 @@ object ScrollTracker {
     }
 
     private fun isHorizontal(): Boolean =
-        Keyboard.isKeyDown(TooltipScrollKeybinds.horizontal.keyCode) ||
+        MinecraftOptions.isPressed(TooltipScrollKeybinds.horizontal) ||
             (Options.useLShift() && Keyboard.isKeyDown(Keyboard.KEY_LSHIFT))
 
     private fun resetScroll() {

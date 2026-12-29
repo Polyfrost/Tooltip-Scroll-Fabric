@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Fixed the game crashing on startup if a value in tooltipscroll.json had the wrong type
+- Fixed the game crashing if one of the mod's keys was bound to a mouse button
 
 ## [1.1.1] - 2026-12-19
 
